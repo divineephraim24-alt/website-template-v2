@@ -67,3 +67,4 @@ Some colours are shown slightly lighter or darker on the site than listed here, 
 | SM Danny's | `velvet-forest` |
 | Deb n Hair | `retro-sunset` |
 | Yasin's Slick N Style Cutz | `graffiti-night` |
+| Fresh Cut Hair Boutique | `fresh` (font 2) |

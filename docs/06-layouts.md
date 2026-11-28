@@ -76,3 +76,4 @@ The owner's layout boards, and what each one teaches, are in `docs/layout-toolki
 | SM Danny's | `arch` | `velvet-forest` | services, work, location, bookingSteps |
 | Deb n Hair | `centered` | `retro-sunset` | location, services, work, bookingSteps |
 | Yasin's Slick N Style Cutz | `editorial` | `graffiti-night` | work, services, bookingSteps, location |
+| Fresh Cut Hair Boutique | `mirror` | `fresh` | services, work, location, bookingSteps |
