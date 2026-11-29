@@ -33,7 +33,7 @@ function structuredData(x) {
     const l = c.location;
     d.address = { '@type': 'PostalAddress', streetAddress: [l.line1, l.line2].filter(Boolean).join(', '), addressLocality: l.town, postalCode: l.postcode, addressCountry: 'GB' };
     d.hasMap = mapUrl(l);
-    d.openingHoursSpecification = l.hours.filter(h => !h.closed).map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: parseDays(h.days).map(s => SCHEMA_DAYS[s]), opens: h.open, closes: h.close }));
+    if ((l.hours || []).length) d.openingHoursSpecification = l.hours.filter(h => !h.closed).map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: parseDays(h.days).map(s => SCHEMA_DAYS[s]), opens: h.open, closes: h.close }));
   }
   if (c.sections.coverage) d.areaServed = (c.coverage.areas || []).map(name => ({ '@type': 'Place', name }));
   const same = ['instagram', 'facebook', 'tiktok', 'googleReviews'].map(n => c.social && c.social[n]).filter(Boolean);

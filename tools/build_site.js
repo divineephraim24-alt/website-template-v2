@@ -280,7 +280,8 @@ function validate(c, clientDir, live) {
     ['line1', 'town', 'postcode'].forEach(f => { if (blank(l[f])) e.push(`The address needs location.${f}.`); });
     if (l.postcode && !isHolder(l.postcode) && !/^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i.test(l.postcode.trim())) e.push(`The postcode "${l.postcode}" doesn't look right. Write it like SW1A 1AA.`);
     if (l.mapUrl && !/^https:\/\//.test(l.mapUrl)) e.push('location.mapUrl must start with https://');
-    if (!(l.hours || []).length) e.push('The "location" section needs opening hours.');
+    // No hours yet: a preview shows "Opening hours to be confirmed"; a live build refuses.
+    if (!(l.hours || []).length) (live ? e : w).push('The "location" section has no opening hours yet. The preview says they are to be confirmed; add them before going live.');
     const time = /^([01]\d|2[0-3]):[0-5]\d$/;
     (l.hours || []).forEach((h, i) => {
       if (!lib.parseDays(h.days)) e.push(`Opening hours row ${i + 1}: days "${h.days}" isn't valid. Use e.g. 'Mo-Fr', 'Sa' or 'Mo,We,Fr'.`);

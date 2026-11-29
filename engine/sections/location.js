@@ -12,7 +12,8 @@ module.exports = (x) => {
         ${l.walkIns ? `<p>${keepEnd(l.walkIns)}</p>` : ''}
         ${l.parking ? `<p class="small-print">${keepEnd(l.parking)}</p>` : ''}
         <h3 class="sub-title">Opening hours</h3>
-        <table class="hours"><caption>Opening hours</caption><tbody>${l.hours.map(h => `<tr><th scope="row">${esc(daysLabel(h.days))}</th><td>${h.closed ? 'Closed' : `${esc(time12(h.open))} to ${esc(time12(h.close))}`}</td></tr>`).join('')}</tbody></table>
+        ${!(l.hours || []).length ? '<p>To be confirmed.</p>' : ''}
+        <table class="hours"${(l.hours || []).length ? '' : ' hidden'}><caption>Opening hours</caption><tbody>${(l.hours || []).map(h => `<tr><th scope="row">${esc(daysLabel(h.days))}</th><td>${h.closed ? 'Closed' : `${esc(time12(h.open))} to ${esc(time12(h.close))}`}</td></tr>`).join('')}</tbody></table>
         ${l.hoursNote ? `<p class="small-print">${keepEnd(l.hoursNote)}</p>` : ''}
       </div>
     </div>`, { labelId: 'find-us-title' });
