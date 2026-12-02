@@ -1,0 +1,4 @@
+Source: the "threejs" skill from your Claude account (Anthropic skills plugin), copied unchanged on 2 December 2026.
+Its files do not state a licence: keep this toolkit repository private, and remove this folder before sharing the toolkit publicly.
+Safety check: APPROVE (instructions and one example page only; SkillSpector 7/100, LOW, SAFE).
+The toolkit rules in CLAUDE.md and docs/07-3d-viewer.md take priority over this skill.

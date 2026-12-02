@@ -332,6 +332,7 @@ module.exports = {
   //     { type: 'list', heading: 'Included', items: ['One', 'Two'] },
   //     { type: 'prices', heading: 'Prices', items: [{ name: 'Item', note: '', price: 5 }], note: '' },
   //     { type: 'photos', heading: 'Gallery', photos: ['photoName'] },
+  //     { type: 'model3d', heading: 'Product', model: 'models/product.glb', poster: 'photoName', label: 'Product in 3D' },   // docs/07-3d-viewer.md
   //   ] },
   extraPages: [],
 };
