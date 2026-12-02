@@ -5,6 +5,10 @@ of jewellery, a tool). The toolkit can show one on an **optional extra page**, n
 page. It uses Three.js 0.187.0 (MIT licence), stored inside the toolkit, so a site never loads
 anything from another server.
 
+## Only on request
+Add a 3D viewer **only when the toolkit owner explicitly asks for 3D** for a site. Claude never adds,
+suggests or offers it otherwise.
+
 ## How it behaves
 - The page shows an ordinary **photo** with a **View in 3D** button. Nothing 3D downloads yet,
   so the page is as fast as any other.
