@@ -83,6 +83,7 @@ function usedPhotos(c) {
   (c.extraPages || []).filter(p => p.on).forEach(p => {
     add(p.photo);
     (p.blocks || []).filter(b => b.type === 'photos').forEach(b => (b.photos || []).forEach(add));
+    (p.blocks || []).filter(b => b.type === 'model3d').forEach(b => add(b.poster));
   });
   return [...keys];
 }
@@ -320,7 +321,14 @@ function validate(c, clientDir, live) {
     if (!(p.blocks || []).length) e.push(`${name}: needs at least one block.`);
     (p.blocks || []).forEach((bl, j) => {
       const at = `${name}, block ${j + 1}`;
-      if (!['text', 'list', 'prices', 'photos'].includes(bl.type)) e.push(`${at}: type must be text, list, prices or photos.`);
+      if (!['text', 'list', 'prices', 'photos', 'model3d'].includes(bl.type)) e.push(`${at}: type must be text, list, prices, photos or model3d.`);
+      if (bl.type === 'model3d') {
+        // 3D viewer: a .glb model in client/media/models and a photo shown until it loads (docs/07-3d-viewer.md)
+        if (blank(bl.model) || !/^models\/[A-Za-z0-9_-]+\.glb$/.test(bl.model)) e.push(`${at}: model must be a .glb file in client/media/models, like 'models/product.glb'.`);
+        else if (!fs.existsSync(media(bl.model))) e.push(`${at}: the 3D model "${bl.model}" isn't in client/media.`);
+        else { const mb = fs.statSync(media(bl.model)).size / 1048576; if (mb > 15) e.push(`${at}: the 3D model is ${mb.toFixed(1)} MB. Keep it under 15 MB (ideally under 5 MB) so it loads on phones.`); else if (mb > 5) w.push(`${at}: the 3D model is ${mb.toFixed(1)} MB. Under 5 MB loads faster on phones.`); }
+        if (blank(bl.poster)) e.push(`${at}: needs a poster photo (shown until the 3D view loads, and on phones without 3D).`);
+      }
       if (bl.type === 'text' && blank(bl.text)) e.push(`${at}: the text is empty.`);
       if (bl.type === 'list' && !(bl.items || []).length) e.push(`${at}: the list is empty.`);
       if (bl.type === 'prices') { if (!(bl.items || []).length) e.push(`${at}: the price list is empty.`); (bl.items || []).forEach(a => { if (a.price != null && a.price !== '') checkPrice(a.price, `${at}, "${a.name}"`); }); }
@@ -462,6 +470,15 @@ function build(clientDir, live) {
 
   fs.writeFileSync(path.join(temp, 'styles.css'), theme.themeCss(c.brand, c.contact.main === 'whatsapp') + '\n' + fs.readFileSync(path.join(ENGINE, 'assets', 'styles.css'), 'utf8'));
   fs.copyFileSync(path.join(ENGINE, 'assets', 'script.js'), path.join(temp, 'script.js'));
+  // 3D viewer: only sites with a "model3d" block get the viewer, its licence and their model files.
+  const models3d = (c.extraPages || []).filter(p => p.on).flatMap(p => (p.blocks || []).filter(b => b.type === 'model3d'));
+  if (models3d.length) {
+    fs.copyFileSync(path.join(ENGINE, 'assets', 'viewer3d.js'), path.join(temp, 'viewer3d.js'));
+    fs.mkdirSync(path.join(temp, 'licences'), { recursive: true });
+    fs.copyFileSync(path.join(ENGINE, 'assets', 'licences', 'three-MIT.txt'), path.join(temp, 'licences', 'three-MIT.txt'));
+    fs.mkdirSync(path.join(temp, 'models'), { recursive: true });
+    models3d.forEach(b => fs.copyFileSync(path.join(clientDir, 'client', 'media', b.model), path.join(temp, 'models', path.basename(b.model))));
+  }
 
   const base = { logo, themeColor: theme.paletteFor(c.brand).vars['head-bg'], videoName, videoPoster };
   const ctx = (file2, extra = {}) => createContext(c, images, { ...base, file: file2, ...extra });

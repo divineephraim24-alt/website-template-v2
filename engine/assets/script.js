@@ -34,3 +34,25 @@
   button.addEventListener('click', function () { video.controls = true; video.play(); });
   video.addEventListener('play', function () { video.controls = true; button.hidden = true; if (label) label.hidden = true; });
 })();
+
+// 3D product viewer: nothing loads until the visitor taps "View in 3D" (docs/07-3d-viewer.md).
+(function () {
+  var buttons = document.querySelectorAll('.viewer3d-start');
+  if (!buttons.length) return;
+  var canvas = document.createElement('canvas');
+  var has3d = !!(window.WebGL2RenderingContext && canvas.getContext('webgl2'));
+  buttons.forEach(function (button) {
+    var figure = button.closest('.viewer3d'), help = figure.querySelector('.viewer3d-help');
+    if (!has3d) { button.hidden = true; return; }
+    button.addEventListener('click', function () {
+      button.hidden = true;
+      if (help) help.textContent = 'Loading the 3D viewer…';
+      // Full addresses: browsers only load scripts this way from a complete address, never a bare name.
+      var src = new URL(button.getAttribute('data-src'), document.baseURI).href;
+      var model = new URL(button.getAttribute('data-model'), document.baseURI).href;
+      import(src)
+        .then(function (m) { return m.mount(figure, model); })
+        .catch(function () { if (help) help.textContent = 'The 3D view isn’t available here, so here is a photo instead.'; });
+    });
+  });
+})();
